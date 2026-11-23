@@ -1,5 +1,6 @@
-import {Text, View, StyleSheet, FlatList} from "react-native";
+import {View, StyleSheet, FlatList} from "react-native";
 import type { Message } from "@/types/message";
+import MessageBubble from "@/components/MessageBubble";
 
 const fakeMessages: Message[] = [
   {
@@ -9,7 +10,7 @@ const fakeMessages: Message[] = [
   },
   {
     id: "2",
-    content: "Hey ! How you doin'?",
+    content: "Hey! How you doin'?",
     role: "model"
   },
   {
@@ -24,7 +25,7 @@ export default function Index() {
     <View style={styles.container}>
       <FlatList
       data={fakeMessages}
-      renderItem={({item}) => <Text>{item.content}</Text>}
+      renderItem={({item}) => <MessageBubble message={item}/>}
       keyExtractor={item => item.id}>
       </FlatList>
     </View>
