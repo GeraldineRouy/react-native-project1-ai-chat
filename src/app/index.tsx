@@ -1,6 +1,8 @@
-import {View, StyleSheet, FlatList} from "react-native";
+import {StyleSheet, FlatList} from "react-native";
 import type { Message } from "@/types/message";
 import MessageBubble from "@/components/MessageBubble";
+import ChatInput from "@/components/ChatInput";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const fakeMessages: Message[] = [
   {
@@ -22,13 +24,17 @@ const fakeMessages: Message[] = [
 
 export default function Index() {
   return (
-    <View style={styles.container}>
+    <SafeAreaView
+        style={styles.container}
+        edges={["bottom"]}
+    >
       <FlatList
       data={fakeMessages}
       renderItem={({item}) => <MessageBubble message={item}/>}
       keyExtractor={item => item.id}>
       </FlatList>
-    </View>
+      <ChatInput onSend={(text) => console.log(text)}></ChatInput>
+    </SafeAreaView>
   );
 }
 
