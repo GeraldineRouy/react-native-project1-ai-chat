@@ -2,10 +2,10 @@ import {Text, View, StyleSheet} from 'react-native';
 import type {Message} from "@/types/message";
 
 type MessageBubbleProps = {
-  message: Message;
+    message: Message;
 };
 
-export default function MessageBubble ({ message }: MessageBubbleProps) {
+export default function MessageBubble({message}: MessageBubbleProps) {
     return (
         <View
             style={[styles.bubble, message.role === "user" ? styles.userBubble : styles.modelBubble]}
@@ -33,8 +33,8 @@ const styles = StyleSheet.create({
             backgroundColor: '#d5c6e0',
             borderColor: '#7209b7',
         },
-    text: {
-        color: '#302f4d',
-    }
+        text: {
+            color: '#302f4d',
+        }
     }
 )
