@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "rn-ai-project1-chat",
-    "slug": "rn-ai-project1-chat",
+    "name": "react-native-project1-ai-chat",
+    "slug": "react-native-project1-ai-chat",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "rnaiproject1chat",
+    "scheme": "reactnativeproject1aichat",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
