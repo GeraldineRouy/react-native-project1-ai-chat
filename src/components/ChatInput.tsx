@@ -6,11 +6,18 @@ type ChatInputProps = {
 };
 
 export default function ChatInput({ onSend }: ChatInputProps) {
+
     const [text, setText] = useState("");
+
+    const handleSend = () => {
+        onSend(text);
+        setText("");
+    }
+
     return (
         <View style={styles.container}>
             <TextInput value={text} onChangeText={setText} style={styles.textInput} />
-            <Button title="Send" onPress={() => {}} />
+            <Button title="Send" onPress={handleSend} disabled={text.trim() === ""} />
         </View>
     )
 }
