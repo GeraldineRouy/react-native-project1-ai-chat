@@ -7,13 +7,35 @@ import { useHeaderHeight } from "expo-router/react-navigation";
 import {useState} from "react";
 import {getAiReply} from "@/services/ai";
 import {createId} from "@/utils/createId";
+import TypingIndicator from "@/components/TypingIndicator";
+import ErrorBanner from "@/components/ErrorBanner";
 
 export default function Index() {
 
     const headerHeight = useHeaderHeight();
     const [messages, setMessages] = useState<Message[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-    const handleSend = async (text: string) => {
+    const requestReply = async (history: Message[]) => {
+        setIsLoading(true);
+        setErrorMessage(null);
+        try {
+            const reply = await getAiReply(history);
+            const modelMessage: Message = {
+                id: createId(),
+                content: reply,
+                role: "model",
+            };
+            setMessages((previousMessages) => [...previousMessages, modelMessage]);
+        } catch (error) {
+            setErrorMessage(error instanceof Error ? error.message : "Something went wrong.");
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const handleSend = (text: string) => {
         const userMessage: Message = {
             id: createId(),
             content: text,
@@ -21,15 +43,11 @@ export default function Index() {
         };
         const updatedMessages = [...messages, userMessage];
         setMessages(updatedMessages);
+        requestReply(updatedMessages);
+    };
 
-        const reply = await getAiReply(updatedMessages);
-
-        const modelMessage: Message = {
-            id: createId(),
-            content: reply,
-            role: "model",
-        };
-        setMessages((previousMessages) => [...previousMessages, modelMessage]);
+    const handleRetry = () => {
+        requestReply(messages);
     };
 
     return (
@@ -43,7 +61,9 @@ export default function Index() {
                     renderItem={({item}) => <MessageBubble message={item}/>}
                     keyExtractor={item => item.id}>
                 </FlatList>
-                <ChatInput onSend={handleSend}></ChatInput>
+                {isLoading && <TypingIndicator />}
+                {errorMessage && <ErrorBanner message={errorMessage} onRetry={handleRetry} />}
+                <ChatInput onSend={handleSend} isDisabled={isLoading}></ChatInput>
             </KeyboardAvoidingView>
         </SafeAreaView>
     );

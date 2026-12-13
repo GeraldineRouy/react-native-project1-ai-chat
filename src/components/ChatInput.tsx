@@ -3,9 +3,10 @@ import {View, TextInput, Button, StyleSheet} from "react-native";
 
 type ChatInputProps = {
   onSend: (message: string) => void;
+  isDisabled: boolean;
 };
 
-export default function ChatInput({ onSend }: ChatInputProps) {
+export default function ChatInput({ onSend, isDisabled }: ChatInputProps) {
 
     const [text, setText] = useState("");
 
@@ -17,7 +18,7 @@ export default function ChatInput({ onSend }: ChatInputProps) {
     return (
         <View style={styles.container}>
             <TextInput value={text} onChangeText={setText} style={styles.textInput} />
-            <Button title="Send" onPress={handleSend} disabled={text.trim() === ""} />
+            <Button title="Send" onPress={handleSend} disabled={isDisabled || text.trim() === ""} />
         </View>
     )
 }
