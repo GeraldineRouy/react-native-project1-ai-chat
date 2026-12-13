@@ -5,38 +5,32 @@ import ChatInput from "@/components/ChatInput";
 import {SafeAreaView} from "react-native-safe-area-context";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import {useState} from "react";
-
-const fakeMessages: Message[] = [
-    {
-        id: "1",
-        content: "Hello world!",
-        role: "user"
-    },
-    {
-        id: "2",
-        content: "Hey! How you doin'?",
-        role: "model"
-    },
-    {
-        id: "3",
-        content: "I'm doing great :D",
-        role: "user"
-    }
-]
+import {getAiReply} from "@/services/ai";
+import {createId} from "@/utils/createId";
 
 export default function Index() {
 
     const headerHeight = useHeaderHeight();
-    const [messages, setMessages] = useState<Message[]>(fakeMessages);
+    const [messages, setMessages] = useState<Message[]>([]);
 
-    const handleSend = (text: string) => {
-        const newMessage: Message = {
-            id: Date.now().toString(),
+    const handleSend = async (text: string) => {
+        const userMessage: Message = {
+            id: createId(),
             content: text,
             role: "user",
-        }
-        setMessages([...messages, newMessage]);
-    }
+        };
+        const updatedMessages = [...messages, userMessage];
+        setMessages(updatedMessages);
+
+        const reply = await getAiReply(updatedMessages);
+
+        const modelMessage: Message = {
+            id: createId(),
+            content: reply,
+            role: "model",
+        };
+        setMessages((previousMessages) => [...previousMessages, modelMessage]);
+    };
 
     return (
         <SafeAreaView
