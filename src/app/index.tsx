@@ -4,7 +4,7 @@ import MessageBubble from "@/components/MessageBubble";
 import ChatInput from "@/components/ChatInput";
 import {SafeAreaView} from "react-native-safe-area-context";
 import { useHeaderHeight } from "expo-router/react-navigation";
-import {useState} from "react";
+import {useRef, useState} from "react";
 import {getAiReply} from "@/services/ai";
 import {createId} from "@/utils/createId";
 import TypingIndicator from "@/components/TypingIndicator";
@@ -16,6 +16,11 @@ export default function Index() {
     const [messages, setMessages] = useState<Message[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const listRef = useRef<FlatList<Message>>(null);
+
+    const scrollToLastMessage = () => {
+        listRef.current?.scrollToEnd({animated: true});
+    };
 
     const requestReply = async (history: Message[]) => {
         setIsLoading(true);
@@ -57,9 +62,12 @@ export default function Index() {
         >
             <KeyboardAvoidingView keyboardVerticalOffset={headerHeight} behavior="padding" style={styles.keyboardView}>
                 <FlatList
+                    ref={listRef}
                     data={messages}
                     renderItem={({item}) => <MessageBubble message={item}/>}
-                    keyExtractor={item => item.id}>
+                    keyExtractor={item => item.id}
+                    onContentSizeChange={scrollToLastMessage}
+                    onLayout={scrollToLastMessage}>
                 </FlatList>
                 {isLoading && <TypingIndicator />}
                 {errorMessage && <ErrorBanner message={errorMessage} onRetry={handleRetry} />}
