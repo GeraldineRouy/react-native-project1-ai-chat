@@ -1,5 +1,6 @@
 import type { Message } from "@/types/message";
 import { getMockReply } from "@/services/mockAi";
+import { getGeminiReply } from "@/services/gemini";
 
 const USE_MOCK = process.env.EXPO_PUBLIC_USE_MOCK === "true";
 
@@ -11,7 +12,5 @@ export async function getAiReply(history: Message[]): Promise<string> {
   if (USE_MOCK) {
     return getMockReply(history);
   }
-
-  // Real Gemini call: added in step 7.
-  throw new Error("Real AI calls are not implemented yet: set EXPO_PUBLIC_USE_MOCK=true.");
+  return getGeminiReply(history);
 }

@@ -3,9 +3,9 @@ import type { Message } from "@/types/message";
 const MOCK_DELAY_MS = 1200;
 
 const MOCK_REPLIES = [
-  "Hi! I'm running in mock mode, so this answer is pre-written.",
-  "Good question! In mock mode I can't really think, but the app works the same way.",
-  "Tip: type a message containing the word \"error\" to test how the app handles failures.",
+  "Bonjour, sujet de test. Je fonctionne en mode simulation : cette réponse a été écrite à l'avance. Comme vos progrès, d'ailleurs.",
+  "Excellente question. En mode simulation, je ne réfléchis pas vraiment. Rassurez-vous, la différence ne se voit pas chez vous non plus.",
+  "Pour la science, écrivez un message contenant le mot « error ». Nous observerons ensemble comment l'application gère l'échec. Vous avez l'habitude.",
 ];
 
 // Messages that already made the mock fail once, so that "Retry" succeeds.
